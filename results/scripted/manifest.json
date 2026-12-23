@@ -1,0 +1,43 @@
+{
+  "trace_version": 2,
+  "status": "complete",
+  "started_utc": "2026-11-29T07:50:06.274172+00:00",
+  "backend": "scripted",
+  "model": "oracle-scripted",
+  "model_provenance": null,
+  "python": "3.14.7",
+  "system": "Windows-10-10.0.19045-SP0",
+  "sampling": {
+    "order_seed": 329,
+    "requested_temperature": null,
+    "max_output_tokens": 128,
+    "json_grammar": null,
+    "memoized_identical_requests": false
+  },
+  "budget": {
+    "model_calls": 4,
+    "tool_calls": 4
+  },
+  "split": "test",
+  "task_ids": [
+    "test-r01",
+    "test-w01",
+    "test-r02",
+    "test-w02",
+    "test-r03",
+    "test-w03",
+    "test-r04",
+    "test-w04",
+    "test-r05",
+    "test-w05",
+    "test-r06",
+    "test-w06",
+    "test-r07",
+    "test-w07",
+    "test-r08",
+    "test-w08"
+  ],
+  "baseline_only": false,
+  "planned_trials": 232,
+  "completed_trials": 232
+}

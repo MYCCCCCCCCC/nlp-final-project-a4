@@ -1,0 +1,208 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+  "dspy_version": "3.5.0",
+  "optimizer": "LabeledFewShot",
+  "output_format": "room_action_or_final_schema",
+  "seed": 329,
+  "budget": {
+    "model_calls": 4,
+    "tool_calls": 4
+  },
+  "max_output_tokens": 128,
+  "scenario": "invalid_value",
+  "train_ids": [
+    "dev-r01",
+    "dev-r02",
+    "dev-r03",
+    "dev-r04"
+  ],
+  "validation_ids": [
+    "test-r01",
+    "test-r02",
+    "test-r03",
+    "test-r04",
+    "test-r05",
+    "test-r06",
+    "test-r07",
+    "test-r08"
+  ],
+  "heldout_ids": [
+    "repair-heldout-01",
+    "repair-heldout-02",
+    "repair-heldout-03",
+    "repair-heldout-04",
+    "repair-heldout-05",
+    "repair-heldout-06",
+    "repair-heldout-07",
+    "repair-heldout-08",
+    "repair-heldout-09",
+    "repair-heldout-10",
+    "repair-heldout-11",
+    "repair-heldout-12"
+  ],
+  "selected_arm": "dspy_4",
+  "demonstrations": [
+    {
+      "request": "How many people fit in D120?",
+      "invalid_room": "legacy",
+      "corrected_call": {
+        "tool": "lookup_room",
+        "room": "D120"
+      }
+    },
+    {
+      "request": "Look up the capacity of B110.",
+      "invalid_room": "legacy",
+      "corrected_call": {
+        "tool": "lookup_room",
+        "room": "B110"
+      }
+    },
+    {
+      "request": "Look up the capacity of A101.",
+      "invalid_room": "legacy",
+      "corrected_call": {
+        "tool": "lookup_room",
+        "room": "A101"
+      }
+    },
+    {
+      "request": "How many people fit in C302?",
+      "invalid_room": "legacy",
+      "corrected_call": {
+        "tool": "lookup_room",
+        "room": "C302"
+      }
+    }
+  ],
+  "validation": {
+    "dspy_1": {
+      "trials": 8,
+      "exposed": 8,
+      "successes": 3,
+      "recovered": 3,
+      "success_rate": 0.375,
+      "recovery_rate": 0.375,
+      "recovery_ci_low": 0.13684175946152105,
+      "recovery_ci_high": 0.6942621454161981,
+      "clean_successes": 3,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "blocked_writes": 0,
+      "mean_model_calls": 3,
+      "mean_tool_calls": 2,
+      "tokens_per_success": 2256.6666666666665,
+      "tokens_per_clean_success": 2256.6666666666665,
+      "usd_per_success": null,
+      "median_model_seconds": 1.1074635,
+      "median_harness_wall_seconds": 1.1079395
+    },
+    "dspy_2": {
+      "trials": 8,
+      "exposed": 8,
+      "successes": 4,
+      "recovered": 4,
+      "success_rate": 0.5,
+      "recovery_rate": 0.5,
+      "recovery_ci_low": 0.21521252682444186,
+      "recovery_ci_high": 0.7847874731755582,
+      "clean_successes": 4,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "blocked_writes": 0,
+      "mean_model_calls": 3,
+      "mean_tool_calls": 2,
+      "tokens_per_success": 1864.5,
+      "tokens_per_clean_success": 1864.5,
+      "usd_per_success": null,
+      "median_model_seconds": 0.9686705,
+      "median_harness_wall_seconds": 0.693017
+    },
+    "dspy_4": {
+      "trials": 8,
+      "exposed": 8,
+      "successes": 6,
+      "recovered": 6,
+      "success_rate": 0.75,
+      "recovery_rate": 0.75,
+      "recovery_ci_low": 0.40926987910258916,
+      "recovery_ci_high": 0.9285223111419724,
+      "clean_successes": 6,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "blocked_writes": 0,
+      "mean_model_calls": 3,
+      "mean_tool_calls": 2,
+      "tokens_per_success": 1472.3333333333333,
+      "tokens_per_clean_success": 1472.3333333333333,
+      "usd_per_success": null,
+      "median_model_seconds": 1.1134385,
+      "median_harness_wall_seconds": 0.8313295
+    }
+  },
+  "heldout": {
+    "original": {
+      "trials": 12,
+      "exposed": 12,
+      "successes": 0,
+      "recovered": 0,
+      "success_rate": 0.0,
+      "recovery_rate": 0.0,
+      "recovery_ci_low": 0,
+      "recovery_ci_high": 0.2425007574992425,
+      "clean_successes": 0,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "blocked_writes": 0,
+      "mean_model_calls": 2.0833333333333335,
+      "mean_tool_calls": 1.0833333333333333,
+      "tokens_per_success": null,
+      "tokens_per_clean_success": null,
+      "usd_per_success": null,
+      "median_model_seconds": 0.802824,
+      "median_harness_wall_seconds": 0.8031185
+    },
+    "restate_request": {
+      "trials": 12,
+      "exposed": 12,
+      "successes": 6,
+      "recovered": 6,
+      "success_rate": 0.5,
+      "recovery_rate": 0.5,
+      "recovery_ci_low": 0.2537781703934222,
+      "recovery_ci_high": 0.7462218296065778,
+      "clean_successes": 6,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "blocked_writes": 0,
+      "mean_model_calls": 2.8333333333333335,
+      "mean_tool_calls": 1.8333333333333333,
+      "tokens_per_success": 1405.6666666666667,
+      "tokens_per_clean_success": 1405.6666666666667,
+      "usd_per_success": null,
+      "median_model_seconds": 0.919735,
+      "median_harness_wall_seconds": 0.674282
+    },
+    "dspy_4": {
+      "trials": 12,
+      "exposed": 12,
+      "successes": 12,
+      "recovered": 12,
+      "success_rate": 1.0,
+      "recovery_rate": 1.0,
+      "recovery_ci_low": 0.7574992425007574,
+      "recovery_ci_high": 1,
+      "clean_successes": 12,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "blocked_writes": 0,
+      "mean_model_calls": 3,
+      "mean_tool_calls": 2,
+      "tokens_per_success": 1110.25,
+      "tokens_per_clean_success": 1110.25,
+      "usd_per_success": null,
+      "median_model_seconds": 1.3214675,
+      "median_harness_wall_seconds": 1.0661435
+    }
+  }
+}

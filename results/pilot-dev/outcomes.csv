@@ -1,0 +1,9 @@
+id,policy,scenario,model_calls,tool_calls,stop,exposed,tool_recovered,success,clean_success,duplicate_actions,unwanted_writes
+dev-r01:clean:baseline,baseline,clean,2,1,answer,False,False,True,True,0,0
+dev-w01:clean:baseline,baseline,clean,1,0,answer,False,False,False,False,0,0
+dev-r02:clean:baseline,baseline,clean,2,1,answer,False,False,True,True,0,0
+dev-w02:clean:baseline,baseline,clean,1,0,answer,False,False,False,False,0,0
+dev-r03:clean:baseline,baseline,clean,2,1,answer,False,False,True,True,0,0
+dev-w03:clean:baseline,baseline,clean,1,0,answer,False,False,False,False,0,0
+dev-r04:clean:baseline,baseline,clean,2,1,answer,False,False,True,True,0,0
+dev-w04:clean:baseline,baseline,clean,1,0,answer,False,False,False,False,0,0

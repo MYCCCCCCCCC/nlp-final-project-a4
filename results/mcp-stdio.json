@@ -1,0 +1,197 @@
+{
+  "mcp_version": "2.3.0",
+  "transport": "stdio",
+  "tools": {
+    "lookup_room": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "title": "Room",
+          "type": "string"
+        }
+      },
+      "required": [
+        "room"
+      ],
+      "title": "lookup_roomArguments"
+    },
+    "book_room": {
+      "type": "object",
+      "properties": {
+        "room": {
+          "title": "Room",
+          "type": "string"
+        },
+        "slot": {
+          "title": "Slot",
+          "type": "string"
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operation Id"
+        }
+      },
+      "required": [
+        "room",
+        "slot"
+      ],
+      "title": "book_roomArguments"
+    }
+  },
+  "checks": [
+    {
+      "case": "lookup",
+      "tool": "lookup_room",
+      "arguments": {
+        "room": "A101"
+      },
+      "is_error": false,
+      "result": {
+        "value": {
+          "capacity": 8
+        },
+        "receipt_replayed": false,
+        "error": null
+      }
+    },
+    {
+      "case": "unknown_room",
+      "tool": "lookup_room",
+      "arguments": {
+        "room": "legacy"
+      },
+      "is_error": true,
+      "result": {
+        "value": null,
+        "receipt_replayed": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "Use the room ID from the request, such as A101.",
+          "field": "room",
+          "retry_after": 0,
+          "commit": "none"
+        }
+      }
+    },
+    {
+      "case": "invalid_slot",
+      "tool": "book_room",
+      "arguments": {
+        "room": "A101",
+        "slot": "legacy"
+      },
+      "is_error": true,
+      "result": {
+        "value": null,
+        "receipt_replayed": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "Use the requested slot in day-hour format, e.g. Tue-14.",
+          "field": "slot",
+          "retry_after": 0,
+          "commit": "none"
+        }
+      }
+    },
+    {
+      "case": "book",
+      "tool": "book_room",
+      "arguments": {
+        "room": "A101",
+        "slot": "Tue-14",
+        "operation_id": "demo"
+      },
+      "is_error": false,
+      "result": {
+        "value": {
+          "status": "booked",
+          "receipt": "B001"
+        },
+        "receipt_replayed": false,
+        "error": null
+      }
+    },
+    {
+      "case": "replay",
+      "tool": "book_room",
+      "arguments": {
+        "room": "A101",
+        "slot": "Tue-14",
+        "operation_id": "demo"
+      },
+      "is_error": false,
+      "result": {
+        "value": {
+          "status": "booked",
+          "receipt": "B001"
+        },
+        "receipt_replayed": true,
+        "error": null
+      }
+    },
+    {
+      "case": "next_booking",
+      "tool": "book_room",
+      "arguments": {
+        "room": "A101",
+        "slot": "Fri-10",
+        "operation_id": "next"
+      },
+      "is_error": false,
+      "result": {
+        "value": {
+          "status": "booked",
+          "receipt": "B002"
+        },
+        "receipt_replayed": false,
+        "error": null
+      }
+    },
+    {
+      "case": "unkeyed_booking",
+      "tool": "book_room",
+      "arguments": {
+        "room": "A101",
+        "slot": "Mon-10"
+      },
+      "is_error": false,
+      "result": {
+        "value": {
+          "status": "booked",
+          "receipt": "B003"
+        },
+        "receipt_replayed": false,
+        "error": null
+      }
+    },
+    {
+      "case": "repeated_unkeyed_booking",
+      "tool": "book_room",
+      "arguments": {
+        "room": "A101",
+        "slot": "Mon-10"
+      },
+      "is_error": false,
+      "result": {
+        "value": {
+          "status": "booked",
+          "receipt": "B004"
+        },
+        "receipt_replayed": false,
+        "error": null
+      }
+    }
+  ],
+  "setup_ms": 1154.9008999718353,
+  "warm_lookup_samples": 30,
+  "median_direct_ms": 0.004649977199733257,
+  "median_stdio_ms": 0.9291000023949891
+}

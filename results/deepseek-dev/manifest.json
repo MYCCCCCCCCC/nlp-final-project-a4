@@ -1,0 +1,41 @@
+{
+  "trace_version": 2,
+  "status": "complete",
+  "started_utc": "2026-11-29T08:28:19.433310+00:00",
+  "backend": "deepseek",
+  "model": "deepseek-flash",
+  "model_provenance": null,
+  "python": "3.14.7",
+  "system": "Windows-10-10.0.19045-SP0",
+  "sampling": {
+    "order_seed": 329,
+    "requested_temperature": 0,
+    "max_output_tokens": 128,
+    "json_grammar": "json_object",
+    "memoized_identical_requests": true,
+    "thinking": "disabled"
+  },
+  "budget": {
+    "model_calls": 4,
+    "tool_calls": 4
+  },
+  "split": "dev",
+  "task_ids": [
+    "dev-r01",
+    "dev-w01"
+  ],
+  "baseline_only": true,
+  "recovery_policies": [],
+  "planned_trials": 2,
+  "billing": {
+    "budget_usd": 0.02,
+    "estimate_basis": "peak_rates",
+    "peak_usd_per_million_tokens": {
+      "uncached_input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2
+    },
+    "estimated_api_peak_usd": 0.0002565
+  },
+  "completed_trials": 2
+}

@@ -1,0 +1,47 @@
+{
+  "groups": [
+    {
+      "policy": "baseline",
+      "scenario": "all",
+      "trials": 8,
+      "exposed": 0,
+      "successes": 8,
+      "recovered": 0,
+      "success_rate": 1.0,
+      "recovery_rate": null,
+      "recovery_ci_low": null,
+      "recovery_ci_high": null,
+      "clean_successes": 8,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "mean_model_calls": 2,
+      "mean_tool_calls": 1,
+      "tokens_per_success": 356.0,
+      "usd_per_success": null,
+      "median_model_seconds": 0.527094,
+      "median_harness_wall_seconds": 0.5273545
+    },
+    {
+      "policy": "baseline",
+      "scenario": "clean",
+      "trials": 8,
+      "exposed": 0,
+      "successes": 8,
+      "recovered": 0,
+      "success_rate": 1.0,
+      "recovery_rate": null,
+      "recovery_ci_low": null,
+      "recovery_ci_high": null,
+      "clean_successes": 8,
+      "duplicate_actions": 0,
+      "unwanted_writes": 0,
+      "mean_model_calls": 2,
+      "mean_tool_calls": 1,
+      "tokens_per_success": 356.0,
+      "usd_per_success": null,
+      "median_model_seconds": 0.527094,
+      "median_harness_wall_seconds": 0.5273545
+    }
+  ],
+  "paired_clean_success": []
+}

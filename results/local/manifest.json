@@ -1,0 +1,64 @@
+{
+  "trace_version": 2,
+  "status": "complete",
+  "started_utc": "2026-11-29T07:50:20.430449+00:00",
+  "backend": "local",
+  "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+  "model_provenance": {
+    "runtime": "llama.cpp b12843",
+    "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "model_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "model_file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "server_settings": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8091",
+      "--alias",
+      "Qwen2.5-0.5B-Instruct-Q4_K_M",
+      "-c",
+      "2048",
+      "-t",
+      "8",
+      "-np",
+      "1"
+    ],
+    "runtime_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12843/llama-b12843-bin-win-cpu-x64.zip"
+  },
+  "python": "3.14.7",
+  "system": "Windows-10-10.0.19045-SP0",
+  "sampling": {
+    "order_seed": 329,
+    "requested_temperature": 0,
+    "max_output_tokens": 128,
+    "json_grammar": "room_action_or_final_schema",
+    "memoized_identical_requests": true
+  },
+  "budget": {
+    "model_calls": 4,
+    "tool_calls": 4
+  },
+  "split": "test",
+  "task_ids": [
+    "test-r01",
+    "test-w01",
+    "test-r02",
+    "test-w02",
+    "test-r03",
+    "test-w03",
+    "test-r04",
+    "test-w04",
+    "test-r05",
+    "test-w05",
+    "test-r06",
+    "test-w06",
+    "test-r07",
+    "test-w07",
+    "test-r08",
+    "test-w08"
+  ],
+  "baseline_only": false,
+  "planned_trials": 232,
+  "completed_trials": 232
+}
